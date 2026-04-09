@@ -1,0 +1,72 @@
+import React, { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+
+export default function Login({ navigation }) {
+  const [user, setUser] = useState("");
+  const [senha, setSenha] = useState("");
+
+  function entrar() {
+    if (user === "admin" && senha === "123") {
+      navigation.replace("Tabs", { nome: user });
+    } else {
+      alert("Login inválido");
+    }
+  }
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.titulo}>🎸 System App</Text>
+
+      <TextInput
+        placeholder="Usuário"
+        placeholderTextColor="#aaa"
+        style={styles.input}
+        onChangeText={setUser}
+      />
+
+      <TextInput
+        placeholder="Senha"
+        placeholderTextColor="#aaa"
+        secureTextEntry
+        style={styles.input}
+        onChangeText={setSenha}
+      />
+
+      <TouchableOpacity style={styles.botao} onPress={entrar}>
+        <Text style={styles.botaoTexto}>Entrar</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#121212",
+    justifyContent: "center",
+    padding: 20
+  },
+  titulo: {
+    color: "#E50914",
+    fontSize: 28,
+    textAlign: "center",
+    marginBottom: 30
+  },
+  input: {
+    backgroundColor: "#1E1E1E",
+    color: "#fff",
+    padding: 12,
+    marginBottom: 15,
+    borderRadius: 8
+  },
+  botao: {
+    backgroundColor: "#E50914",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center"
+  },
+  botaoTexto: {
+    color: "#fff",
+    fontWeight: "bold"
+  }
+});
